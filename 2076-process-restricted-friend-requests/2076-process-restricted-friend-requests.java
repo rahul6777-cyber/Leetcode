@@ -1,21 +1,21 @@
 class Solution {
-    int[] parent, size;
+    int[] p, sz;
 
     int find(int x) {
-        while (parent[x] != x) {
-            parent[x] = parent[parent[x]];
-            x = parent[x];
+        while (p[x] != x) {
+            p[x] = p[p[x]];
+            x = p[x];
         }
         return x;
     }
 
     public boolean[] friendRequests(int n, int[][] restrictions, int[][] requests) {
-        parent = new int[n];
-        size = new int[n];
+        p = new int[n];
+        sz = new int[n];
 
         for (int i = 0; i < n; i++) {
-            parent[i] = i;
-            size[i] = 1;
+            p[i] = i;
+            sz[i] = 1;
         }
 
         boolean[] ans = new boolean[requests.length];
@@ -29,27 +29,27 @@ class Solution {
                 continue;
             }
 
-            boolean valid = true;
+            boolean ok = true;
 
             for (int[] r : restrictions) {
                 int a = find(r[0]);
                 int b = find(r[1]);
 
                 if ((a == u && b == v) || (a == v && b == u)) {
-                    valid = false;
+                    ok = false;
                     break;
                 }
             }
 
-            if (valid) {
-                if (size[u] < size[v]) {
+            if (ok) {
+                if (sz[u] < sz[v]) {
                     int t = u;
                     u = v;
                     v = t;
                 }
 
-                parent[v] = u;
-                size[u] += size[v];
+                p[v] = u;
+                sz[u] += sz[v];
                 ans[i] = true;
             }
         }
