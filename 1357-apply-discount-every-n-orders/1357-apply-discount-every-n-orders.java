@@ -1,24 +1,27 @@
 class Cashier {
-    int n, discount, count = 0;
-    int[] price = new int[2001];
+    int n, d, c;
+    int[] p = new int[201];
 
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
-        this.discount = discount;
+        d = 100 - discount;
+        this.n = n;
 
         for (int i = 0; i < products.length; i++)
-            price[products[i]] = prices[i];
+            p[products[i]] = prices[i];
     }
 
     public double getBill(int[] product, int[] amount) {
-        double bill = 0;
+        double sum = 0;
 
         for (int i = 0; i < product.length; i++)
-            bill += (long) price[product[i]] * amount[i];
+            sum += (double) p[product[i]] * amount[i];
 
-        if (++count % n == 0)
-            bill *= (100 - discount) / 100.0;
+        if (++c == n) {
+            c = 0;
+            return sum * d / 100.0;
+        }
 
-        return bill;
+        return sum;
     }
 }
