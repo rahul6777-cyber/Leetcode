@@ -175,6 +175,7 @@
 | [2409-count-days-spent-together](https://github.com/rahul6777-cyber/Leetcode/tree/main/2409-count-days-spent-together/) | Easy |
 | [2911-minimum-changes-to-make-k-semi-palindromes](https://github.com/rahul6777-cyber/Leetcode/tree/main/2911-minimum-changes-to-make-k-semi-palindromes/) | Hard |
 | [3331-find-subtree-sizes-after-changes](https://github.com/rahul6777-cyber/Leetcode/tree/main/3331-find-subtree-sizes-after-changes/) | Medium |
+| [3561-resulting-string-after-adjacent-removals](https://github.com/rahul6777-cyber/Leetcode/tree/main/3561-resulting-string-after-adjacent-removals/) | Medium |
 | [3841-palindromic-path-queries-in-a-tree](https://github.com/rahul6777-cyber/Leetcode/tree/main/3841-palindromic-path-queries-in-a-tree/) | Hard |
 | [3863-minimum-operations-to-sort-a-string](https://github.com/rahul6777-cyber/Leetcode/tree/main/3863-minimum-operations-to-sort-a-string/) | Medium |
 ## Dynamic Programming
@@ -206,6 +207,7 @@
 | [1111-maximum-nesting-depth-of-two-valid-parentheses-strings](https://github.com/rahul6777-cyber/Leetcode/tree/master/1111-maximum-nesting-depth-of-two-valid-parentheses-strings) |
 | [1910-remove-all-occurrences-of-a-substring](https://github.com/rahul6777-cyber/Leetcode/tree/master/1910-remove-all-occurrences-of-a-substring) |
 | [3420-count-non-decreasing-subarrays-after-k-operations](https://github.com/rahul6777-cyber/Leetcode/tree/main/3420-count-non-decreasing-subarrays-after-k-operations/) | Hard |
+| [3561-resulting-string-after-adjacent-removals](https://github.com/rahul6777-cyber/Leetcode/tree/main/3561-resulting-string-after-adjacent-removals/) | Medium |
 ## Greedy
 | Problem Name | Difficulty |
 | ------- | ------- |
@@ -286,6 +288,7 @@
 | [1606-find-servers-that-handled-most-number-of-requests](https://github.com/rahul6777-cyber/Leetcode/tree/main/1606-find-servers-that-handled-most-number-of-requests/) | Hard |
 | [1910-remove-all-occurrences-of-a-substring](https://github.com/rahul6777-cyber/Leetcode/tree/master/1910-remove-all-occurrences-of-a-substring) |
 | [2243-calculate-digit-sum-of-a-string](https://github.com/rahul6777-cyber/Leetcode/tree/main/2243-calculate-digit-sum-of-a-string/) | Easy |
+| [3561-resulting-string-after-adjacent-removals](https://github.com/rahul6777-cyber/Leetcode/tree/main/3561-resulting-string-after-adjacent-removals/) | Medium |
 ## Ternary Search
 | Problem Name | Difficulty |
 | ------- | ------- |
