@@ -2,70 +2,64 @@
 class Solution {
     public int longestArithmetic(int[] nums) {
         int n = nums.length;
+        if (n <= 2) return n;
 
-        int[] d = new int[n];
+        int[] left = new int[n];
+        left[0] = 1;
+
+        int ans = 2;
+
         for (int i = 1; i < n; i++) {
-            d[i] = nums[i] - nums[i - 1];
+            left[i] = (i >= 2 &&
+                (long)nums[i] - nums[i - 1] ==
+                (long)nums[i - 1] - nums[i - 2])
+                ? left[i - 1] + 1 : 2;
+
+            ans = Math.max(ans, left[i]);
         }
 
-        int[] f = new int[n];
-        int[] g = new int[n];
+        int right = 0;
 
-        Arrays.fill(f, 2);
-        Arrays.fill(g, 2);
+        for (int i = n - 1; i >= 0; i--) {
 
-        f[0] = 1;
-        g[n - 1] = 1;
+            if (i > 0)
+                ans = Math.max(ans, left[i - 1] + 1);
 
-        // Longest arithmetic subarray ending at i
-        for (int i = 2; i < n; i++) {
-            if (d[i] == d[i - 1]) {
-                f[i] = f[i - 1] + 1;
-            }
-        }
+            if (i + 1 < n)
+                ans = Math.max(ans, right + 1);
 
-        // Longest arithmetic subarray starting at i
-        for (int i = n - 3; i >= 0; i--) {
-            if (d[i + 1] == d[i + 2]) {
-                g[i] = g[i + 1] + 1;
-            }
-        }
+            if (i > 0 && i + 1 < n) {
+                long sum = (long) nums[i - 1] + nums[i + 1];
 
-        int ans = 3;
+                if (sum % 2 == 0) {
+                    long d = (nums[i + 1] - (long)nums[i - 1]) / 2;
+                    int len = 3;
 
-        for (int i = 0; i < n; i++) {
-            ans = Math.max(ans, Math.max(f[i], g[i]));
-
-            // Replace current element and extend left
-            if (i > 0) {
-                ans = Math.max(ans, f[i - 1] + 1);
-            }
-
-            // Replace current element and extend right
-            if (i + 1 < n) {
-                ans = Math.max(ans, g[i + 1] + 1);
-            }
-
-            // Connect left and right sequences
-            if (i > 0 && i < n - 1) {
-                int diff = nums[i + 1] - nums[i - 1];
-
-                if (diff % 2 == 0) {
-                    diff /= 2;
-
-                    int k = 3;
-
-                    if (i > 1 && diff == d[i - 1]) {
-                        k += f[i - 1] - 1;
+                    if (i > 1 &&
+                        (long)nums[i - 1] - nums[i - 2] == d) {
+                        len += left[i - 1] - 1;
                     }
 
-                    if (i < n - 2 && diff == d[i + 2]) {
-                        k += g[i + 1] - 1;
+                    if (i + 2 < n &&
+                        (long)nums[i + 2] - nums[i + 1] == d) {
+                        len += right - 1;
                     }
 
-                    ans = Math.max(ans, k);
+                    ans = Math.max(ans, len);
                 }
             }
+
+            if (i == n - 1) {
+                right = 1;
+            } else if (i + 2 < n &&
+                (long)nums[i + 1] - nums[i] ==
+                (long)nums[i + 2] - nums[i + 1]) {
+                right++;
+            } else {
+                right = 2;
+            }
+
+            ans = Math.max(ans, right);
         }
 
         return ans;
