@@ -4,53 +4,40 @@ import java.util.*;
 class Solution {
     public int maxProfit(int n, int[][] edges, int[] score) {
 
-        int size = 1 << n;
-        long[] dp = new long[size];
+        int total = 1 << n;
+        long[] dp = new long[total];
 
         Arrays.fill(dp, Long.MIN_VALUE);
         dp[0] = 0;
 
-        int[] pre = new int[n];
+        int[] prereq = new int[n];
 
         for (int[] e : edges) {
-            pre[e[1]] |= (1 << e[0]);
+            prereq[e[1]] |= (1 << e[0]);
         }
 
-        for (int mask = 0; mask < size; mask++) {
+        for (int mask = 0; mask < total; mask++) {
 
-            long curr = dp[mask];
-
-            if (curr == Long.MIN_VALUE) continue;
+            if (dp[mask] == Long.MIN_VALUE) continue;
 
             int pos = Integer.bitCount(mask) + 1;
 
-            int available = 0;
-
             for (int i = 0; i < n; i++) {
-                if ((mask & (1 << i)) == 0 &&
-                    (mask & pre[i]) == pre[i]) {
 
-                    available |= (1 << i);
-                }
-            }
+                if ((mask & (1 << i)) != 0)
+                    continue;
 
-            while (available != 0) {
+                if ((mask & prereq[i]) != prereq[i])
+                    continue;
 
-                int bit = available & -available;
-                available ^= bit;
+                int newMask = mask | (1 << i);
 
-                int i = Integer.numberOfTrailingZeros(bit);
+                long profit = dp[mask] + (long) score[i] * pos;
 
-                int next = mask | bit;
-
-                long val = curr + (long) score[i] * pos;
-
-                if (val > dp[next]) {
-                    dp[next] = val;
-                }
+                dp[newMask] = Math.max(dp[newMask], profit);
             }
         }
 
-        return (int) dp[size - 1];
+        return (int) dp[total - 1];
     }
 }
