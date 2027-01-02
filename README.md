@@ -188,6 +188,7 @@
 | [0940-distinct-subsequences-ii](https://github.com/rahul6777-cyber/Leetcode/tree/master/0940-distinct-subsequences-ii) |
 | [1047-remove-all-adjacent-duplicates-in-string](https://github.com/rahul6777-cyber/Leetcode/tree/master/1047-remove-all-adjacent-duplicates-in-string) |
 | [1111-maximum-nesting-depth-of-two-valid-parentheses-strings](https://github.com/rahul6777-cyber/Leetcode/tree/master/1111-maximum-nesting-depth-of-two-valid-parentheses-strings) |
+| [1796-second-largest-digit-in-a-string](https://github.com/rahul6777-cyber/Leetcode/tree/main/1796-second-largest-digit-in-a-string/) | Easy |
 | [1910-remove-all-occurrences-of-a-substring](https://github.com/rahul6777-cyber/Leetcode/tree/master/1910-remove-all-occurrences-of-a-substring) |
 | [2053-kth-distinct-string-in-an-array](https://github.com/rahul6777-cyber/Leetcode/tree/main/2053-kth-distinct-string-in-an-array/) | Easy |
 | [2060-check-if-an-original-string-exists-given-two-encoded-strings](https://github.com/rahul6777-cyber/Leetcode/tree/main/2060-check-if-an-original-string-exists-given-two-encoded-strings/) | Hard |
@@ -259,6 +260,7 @@
 | [0349-intersection-of-two-arrays](https://github.com/rahul6777-cyber/Leetcode/tree/master/0349-intersection-of-two-arrays) |
 | [0567-permutation-in-string](https://github.com/rahul6777-cyber/Leetcode/tree/master/0567-permutation-in-string) |
 | [1357-apply-discount-every-n-orders](https://github.com/rahul6777-cyber/Leetcode/tree/main/1357-apply-discount-every-n-orders/) | Medium |
+| [1796-second-largest-digit-in-a-string](https://github.com/rahul6777-cyber/Leetcode/tree/main/1796-second-largest-digit-in-a-string/) | Easy |
 | [2053-kth-distinct-string-in-an-array](https://github.com/rahul6777-cyber/Leetcode/tree/main/2053-kth-distinct-string-in-an-array/) | Easy |
 | [2295-replace-elements-in-an-array](https://github.com/rahul6777-cyber/Leetcode/tree/main/2295-replace-elements-in-an-array/) | Medium |
 | [2301-match-substring-after-replacement](https://github.com/rahul6777-cyber/Leetcode/tree/main/2301-match-substring-after-replacement/) | Hard |
